@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERO K9 SCHOOL | Премиум школа кинологии</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordeaux: '#800020',       // Акцент / Действие
+                        bordeauxHover: '#600018',
+                        sage: '#8A9A5B',           // Шалфей (основной)
+                        sageDark: '#5F6F46',       // Шалфей (текст/ховер)
+                        sageLight: '#E8ECE6',      // Шалфей (светлый фон)
+                        cream: '#F9F8F6',
+                        dark: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { scroll-behavior: smooth; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Анимации */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Стили чипсов (кнопок выбора) */
+        .chip-active { background-color: #800020; color: white; border-color: #800020; box-shadow: 0 4px 6px -1px rgba(128, 0, 32, 0.2); }
+        .chip-inactive { background-color: white; color: #5F6F46; border-color: #8A9A5B; }
+        .chip-inactive:hover { background-color: #E8ECE6; color: #1A1A1A; }
+
+        /* Аккордеон */
+        .accordion-content { transition: max-height 0.3s ease-out; max-height: 0; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-cream text-dark antialiased selection:bg-sage selection:text-white">
+
+    <!-- 1. Header (Sticky) -->
+    <header class="fixed w-full top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-sage/20 transition-all duration-300">
+        <div class="container mx-auto px-6 h-24 flex items-center justify-between">
+            <!-- Лого (КРУПНЕЕ) -->
+            <div class="flex items-center gap-2">
+                <span class="font-serif text-4xl font-bold tracking-tighter text-dark">HERO <span class="text-bordeaux italic">K9</span></span>
+            </div>
+
+            <!-- Меню -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#programs" class="hover:text-bordeaux transition-colors">Программы</a>
+                <a href="#reviews" class="hover:text-bordeaux transition-colors">Истории учеников</a>
+                <a href="#prices" class="hover:text-bordeaux transition-colors">Цены</a>
+                <a href="#faq" class="hover:text-bordeaux transition-colors">FAQ</a>
+                <a href="#contacts" class="hover:text-bordeaux transition-colors">Контакты</a>
+            </nav>
+
+            <!-- Кнопка -->
+            <a href="#contacts" class="hidden lg:inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-white bg-bordeaux rounded-full hover:bg-bordeauxHover transition-all shadow-lg shadow-bordeaux/20">
+                Записаться
+            </a>
+            
+            <!-- Мобильное меню (иконка) -->
+            <button class="lg:hidden text-dark p-2">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+        <!-- Фон (Картинка с Unsplash) -->
+        <div class="absolute inset-0 z-0">
+            <img src="hero.jpg" alt="Dog Training" class="w-full h-full object-cover">
+            <!-- Градиент для читаемости -->
+            <div class="absolute inset-0 bg-gradient-to-r from-dark/80 via-dark/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 pt-20">
+            <div class="max-w-2xl text-white">
+                <span class="inline-block px-4 py-1 mb-6 border border-sage/50 bg-sage/20 rounded-full text-sm font-medium backdrop-blur-sm text-sageLight">
+                    Новый подход к воспитанию
+                </span>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    Кинология, где <br>обучение понятно <br><span class="italic font-normal text-sageLight">и спокойно</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 font-light leading-relaxed max-w-lg">
+                    Работаем через мотивацию и ясные правила. Подбираем ключик к характеру вашей собаки — от щенка до сложного поведения.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="#programs" class="px-8 py-4 bg-bordeaux text-white rounded-full font-medium hover:bg-bordeauxHover transition-all text-center shadow-lg shadow-bordeaux/30">
+                        Выбрать программу
+                    </a>
+                    <a href="#contacts" class="px-8 py-4 bg-white/10 border border-white/30 text-white rounded-full font-medium hover:bg-sage hover:border-sage transition-all text-center backdrop-blur-sm">
+                        Консультация
+                    </a>
+                </div>
+
+                <!-- Строка доверия -->
+                <div class="flex flex-wrap gap-6 text-sm text-gray-300 border-t border-white/20 pt-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-sage"></div> Без «ломания» психики
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-sage"></div> Пошаговый план
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-sage"></div> Поддержка в чате
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Быстрый выбор (Programs) -->
+    <section id="programs" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-dark">С чего начнём?</h2>
+                <p class="text-sageDark text-lg">Выберите модуль — мы сразу покажем, что внутри.</p>
+            </div>
+
+            <!-- Chips Navigation -->
+            <div class="flex overflow-x-auto gap-3 pb-6 mb-8 hide-scrollbar justify-start md:justify-center px-4" id="module-chips">
+                <button onclick="selectModule('puppy')" class="chip-active whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all">Щенок 2–6 мес</button>
+                <button onclick="selectModule('basic')" class="chip-inactive whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all">Базовое послушание</button>
+                <button onclick="selectModule('city')" class="chip-inactive whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all">Город без стресса</button>
+                <button onclick="selectModule('react')" class="chip-inactive whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all">Страхи / Агрессия</button>
+            </div>
+
+            <!-- Dynamic Content Card -->
+            <div id="module-content" class="bg-sageLight/50 rounded-[2rem] p-8 md:p-12 shadow-xl shadow-sage/5 max-w-5xl mx-auto border border-sage/20 fade-in">
+                <!-- JS injects content here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Отзывы (Новый блок с теплыми отзывами) -->
+    <section id="reviews" class="py-24 bg-dark text-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Теплые истории</h2>
+                    <p class="text-gray-400 max-w-md">За каждым отзывом — месяцы работы, сгрызенные тапки (в прошлом) и обретенное взаимопонимание.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sage hover:border-sage transition-all text-white">←</button>
+                    <button class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sage hover:border-sage transition-all text-white">→</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Отзыв 1 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-sage/50 transition-all hover:-translate-y-2 duration-300">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-sage">
+                        <div>
+                            <h4 class="font-bold">Марина и Ричи</h4>
+                            <p class="text-xs text-sage uppercase tracking-wider font-bold">Золотистый ретривер, 8 мес</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">"Мы думали, что Ричи просто очень любвеобильный, когда он сбивал гостей с ног. Оказалось, ему не хватало границ. За 2 месяца научились встречать гостей сидя, а не в прыжке. Спасибо за то, что без криков!"</p>
+                    <div class="text-xs font-mono text-sageLight border-t border-white/10 pt-4">Результат: Спокойная встреча гостей</div>
+                </div>
+
+                <!-- Отзыв 2 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-sage/50 transition-all hover:-translate-y-2 duration-300">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-sage">
+                        <div>
+                            <h4 class="font-bold">Алексей и Бим</h4>
+                            <p class="text-xs text-sage uppercase tracking-wider font-bold">Джек-рассел, 2 года</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">"Бим лаял на всё, что движется: самокаты, голуби, курьеры. Прогулка была стрессом. На курсе «Город» научились переключать внимание. Теперь мы спокойно ходим мимо скейт-парка. Это магия."</p>
+                    <div class="text-xs font-mono text-sageLight border-t border-white/10 pt-4">Результат: Тишина на прогулке</div>
+                </div>
+
+                <!-- Отзыв 3 -->
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-sage/50 transition-all hover:-translate-y-2 duration-300">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-sage">
+                        <div>
+                            <h4 class="font-bold">Ольга</h4>
+                            <p class="text-xs text-sage uppercase tracking-wider font-bold">Метис из приюта</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 leading-relaxed">"Я боялась навредить, собака была очень пугливая. Тренер показал, как повышать уверенность через игры. Сейчас она сама подходит знакомиться с другими собаками. Я плакала от счастья, честно."</p>
+                    <div class="text-xs font-mono text-sageLight border-t border-white/10 pt-4">Результат: Доверие к миру</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Цены и Форматы -->
+    <section id="prices" class="py-24 bg-sageLight/30">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-serif text-4xl font-bold mb-6 text-dark">Инвестиции в спокойствие</h2>
+                
+                <!-- Toggle -->
+                <div class="bg-white p-1 rounded-full flex items-center shadow-md shadow-sage/10">
+                    <button id="btn-group" onclick="setPriceMode('group')" class="px-8 py-3 rounded-full text-sm font-bold bg-sage text-white shadow-lg transition-all w-40">Группа</button>
+                    <button id="btn-personal" onclick="setPriceMode('personal')" class="px-8 py-3 rounded-full text-sm font-bold text-gray-500 hover:text-dark transition-all w-40">Персонально</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Tariff 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-transparent hover:border-sage transition-all shadow-sm">
+                    <h3 class="font-serif text-2xl font-bold mb-2 text-dark">Старт</h3>
+                    <div class="text-3xl font-bold text-bordeaux mb-4 price-start">20 000 ₽</div>
+                    <p class="text-sageDark text-sm mb-6 border-b border-sage/10 pb-4">Для знакомства с методикой</p>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> 4 занятия (60 мин)</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Базовый конспект</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Домашние задания</li>
+                    </ul>
+                    <a href="#contacts" class="block w-full text-center py-3 border-2 border-sage text-sageDark rounded-xl hover:bg-sage hover:text-white transition-all text-sm font-bold">Записаться</a>
+                </div>
+
+                <!-- Tariff 2 (Featured) -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-sage relative shadow-xl shadow-sage/10 transform md:-translate-y-4">
+                    <div class="absolute top-0 right-0 bg-sage text-white text-xs px-4 py-1.5 rounded-bl-xl rounded-tr-xl font-bold tracking-wide">ВЫБОР КЛИЕНТОВ</div>
+                    <h3 class="font-serif text-2xl font-bold mb-2 text-dark">Оптимум</h3>
+                    <div class="text-3xl font-bold text-bordeaux mb-4 price-optimum">36 000 ₽</div>
+                    <p class="text-sageDark text-sm mb-6 border-b border-sage/10 pb-4">Для стабильного результата</p>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><span class="text-bordeaux">★</span> <span class="font-bold">8 занятий</span></li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Чат-поддержка 1 месяц</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Разбор видео ошибок</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Чек-лист навыков</li>
+                    </ul>
+                    <a href="#contacts" class="block w-full text-center py-4 bg-bordeaux text-white rounded-xl hover:bg-bordeauxHover transition-all text-sm font-bold shadow-md">Записаться на курс</a>
+                </div>
+
+                <!-- Tariff 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-transparent hover:border-sage transition-all shadow-sm">
+                    <h3 class="font-serif text-2xl font-bold mb-2 text-dark">Интенсив</h3>
+                    <div class="text-3xl font-bold text-bordeaux mb-4 price-pro">50 000 ₽</div>
+                    <p class="text-sageDark text-sm mb-6 border-b border-sage/10 pb-4">Полное погружение</p>
+                    <ul class="space-y-4 mb-8 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> 12 занятий</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Приоритет в расписании</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Работа в сложной среде</li>
+                        <li class="flex items-center gap-2"><span class="text-sage">✓</span> Поддержка 2 месяца</li>
+                    </ul>
+                    <a href="#contacts" class="block w-full text-center py-3 border-2 border-sage text-sageDark rounded-xl hover:bg-sage hover:text-white transition-all text-sm font-bold">Записаться</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ (Частые вопросы - отдельный блок) -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-center text-dark">Вопросы и ответы</h2>
+            <p class="text-center text-gray-500 mb-12">Всё, что вы хотели спросить перед первым занятием</p>
+            
+            <div class="space-y-4">
+                <!-- Question 1 -->
+                <div class="group border border-sage/20 rounded-2xl p-2 transition-all hover:border-sage">
+                    <button class="flex justify-between items-center w-full text-left px-4 py-3 font-semibold text-lg text-dark group-hover:text-sageDark transition-colors" onclick="toggleAccordion(this)">
+                        С какого возраста можно начинать обучение?
+                        <span class="w-8 h-8 rounded-full bg-sageLight text-sageDark flex items-center justify-center text-xl transition-transform duration-300 group-hover:bg-sage group-hover:text-white">+</span>
+                    </button>
+                    <div class="accordion-content px-4 text-gray-600 text-base leading-relaxed">
+                        <div class="pb-4 pt-2">
+                            Идеальное время — с момента появления щенка в доме (обычно 2–3 месяца). Мы покажем, как правильно социализировать малыша дома, пока идет карантин, чтобы не терять драгоценное время.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="group border border-sage/20 rounded-2xl p-2 transition-all hover:border-sage">
+                    <button class="flex justify-between items-center w-full text-left px-4 py-3 font-semibold text-lg text-dark group-hover:text-sageDark transition-colors" onclick="toggleAccordion(this)">
+                        Что делать, если собака уже взрослая и с характером?
+                        <span class="w-8 h-8 rounded-full bg-sageLight text-sageDark flex items-center justify-center text-xl transition-transform duration-300 group-hover:bg-sage group-hover:text-white">+</span>
+                    </button>
+                    <div class="accordion-content px-4 text-gray-600 text-base leading-relaxed">
+                        <div class="pb-4 pt-2">
+                            Собаки обучаемы в любом возрасте. У взрослых собак есть устоявшиеся привычки, поэтому процесс может занять чуть больше времени, но скорректировать поведение (тянет поводок, лает) абсолютно реально.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="group border border-sage/20 rounded-2xl p-2 transition-all hover:border-sage">
+                    <button class="flex justify-between items-center w-full text-left px-4 py-3 font-semibold text-lg text-dark group-hover:text-sageDark transition-colors" onclick="toggleAccordion(this)">
+                        Где проходят занятия?
+                        <span class="w-8 h-8 rounded-full bg-sageLight text-sageDark flex items-center justify-center text-xl transition-transform duration-300 group-hover:bg-sage group-hover:text-white">+</span>
+                    </button>
+                    <div class="accordion-content px-4 text-gray-600 text-base leading-relaxed">
+                        <div class="pb-4 pt-2">
+                            Групповые занятия проходят на нашей оборудованной площадке в парке. Персональные занятия мы проводим там, где вам удобно и нужно: у вас дома, в вашем дворе или в ближайшем парке, чтобы отработать поведение в реальной среде.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="group border border-sage/20 rounded-2xl p-2 transition-all hover:border-sage">
+                    <button class="flex justify-between items-center w-full text-left px-4 py-3 font-semibold text-lg text-dark group-hover:text-sageDark transition-colors" onclick="toggleAccordion(this)">
+                        Нужна ли строгая амуниция?
+                        <span class="w-8 h-8 rounded-full bg-sageLight text-sageDark flex items-center justify-center text-xl transition-transform duration-300 group-hover:bg-sage group-hover:text-white">+</span>
+                    </button>
+                    <div class="accordion-content px-4 text-gray-600 text-base leading-relaxed">
+                        <div class="pb-4 pt-2">
+                            Нет. Мы работаем на гуманной амуниции (обычный ошейник или анатомическая шлейка). Мы не используем удавки, строгие ошейники или ЭШО. Если у вас нет подходящей амуниции, мы подскажем, где её купить перед первым уроком.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Final CTA & Footer -->
+    <section id="contacts" class="bg-dark text-white rounded-t-[3rem] mt-12">
+        <div class="container mx-auto px-6 py-24">
+            <div class="grid md:grid-cols-2 gap-16">
+                
+                <!-- Form -->
+                <div>
+                    <h2 class="font-serif text-4xl font-bold mb-4">Начните путь к комфорту</h2>
+                    <p class="text-gray-400 mb-8">Оставьте заявку, мы перезвоним и подскажем, какая программа подойдет именно вам.</p>
+                    
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Ваше имя" class="w-full bg-white/5 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-sage focus:bg-white/10 transition-all">
+                        <input type="tel" placeholder="Телефон / WhatsApp" class="w-full bg-white/5 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-sage focus:bg-white/10 transition-all">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Порода собаки" class="bg-white/5 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-sage focus:bg-white/10 transition-all">
+                            <input type="text" placeholder="Возраст" class="bg-white/5 border border-white/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-sage focus:bg-white/10 transition-all">
+                        </div>
+                        <button class="w-full bg-bordeaux text-white font-bold text-lg py-5 rounded-xl hover:bg-bordeauxHover transition-all shadow-lg shadow-bordeaux/20 mt-4">
+                            Отправить заявку
+                        </button>
+                        <p class="text-xs text-gray-500 text-center mt-2">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</p>
+                    </form>
+                </div>
+
+                <!-- Contacts Info -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-2xl font-bold mb-6 font-serif text-sage">HERO K9 SCHOOL</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-gray-500 text-sm uppercase tracking-wide mb-1">Адрес площадки</p>
+                                <p class="text-lg">Москва, Парк Сокольники (вход 3)</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm uppercase tracking-wide mb-1">Связь</p>
+                                <p class="text-2xl font-medium">+7 (999) 000-00-00</p>
+                                <p class="text-gray-400">Ежедневно с 10:00 до 21:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 mt-8">
+                            <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sage hover:border-sage hover:text-white transition-all text-gray-400">Tg</a>
+                            <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sage hover:border-sage hover:text-white transition-all text-gray-400">Wa</a>
+                            <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-sage hover:border-sage hover:text-white transition-all text-gray-400">In</a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 md:mt-0 pt-8 border-t border-white/10 text-sm text-gray-600 flex flex-col md:flex-row justify-between gap-4">
+                        <span>© 2024 HERO K9 School</span>
+                        <a href="#" class="hover:text-sage transition-colors">Политика конфиденциальности</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 lg:hidden z-50 flex gap-3 shadow-[0_-5px_10px_rgba(0,0,0,0.05)]">
+        <a href="#programs" class="flex-1 bg-sageLight text-sageDark font-bold py-3 rounded-lg text-center text-sm border border-sage/20">Программы</a>
+        <a href="#contacts" class="flex-1 bg-bordeaux text-white font-bold py-3 rounded-lg text-center text-sm">Записаться</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Data for Modules (Контент модулей)
+        const modulesData = {
+            puppy: {
+                title: "Щенок: Инструкция по применению",
+                desc: "Идеальный старт для малышей от 2 до 6 месяцев. Закладываем фундамент доверия, пока психика пластична.",
+                points: ["Приучение к туалету и клетке", "Социализация с собаками и людьми", "Игровые механики обучения", "Снятие «кусачести» рук"],
+                result: "Результат: Щенок, который слышит вас на улице, не боится салютов и комфортно остается дома один."
+            },
+            basic: {
+                title: "Базовое послушание",
+                desc: "Классический курс для собак от 6 месяцев. Учим собаку думать, а не просто выполнять команды.",
+                points: ["Надежный подзыв «Ко мне»", "Команда «Рядом» на провисшем поводке", "Выдержка при раздражителях", "Правильная игра и мотивация"],
+                result: "Результат: Управляемая собака, с которой можно спокойно пить кофе в парке, пока мимо бегут дети."
+            },
+            city: {
+                title: "Город без стресса",
+                desc: "Для жителей мегаполиса. Учим игнорировать самокаты, шум машин, толпу и запахи еды.",
+                points: ["Спокойствие в транспорте/кафе", "Игнорирование бегунов и велосипедов", "Безопасный переход дороги", "Фокус на хозяине в толпе"],
+                result: "Результат: Собака-компаньон, которую можно брать с собой в поездки и рестораны без стыда."
+            },
+            react: {
+                title: "Работа со страхами и агрессией",
+                desc: "Спецкурс коррекции поведения. Работаем мягко, меняем состояние собаки через доверие.",
+                points: ["Снижение порога чувствительности", "Проработка триггеров (другие собаки, люди)", "Техники расслабления", "Менеджмент среды"],
+                result: "Результат: Снижение реакций, прогулки без натянутого поводка и постоянного сканирования опасности."
+            }
+        };
+
+        // Initialize Module Select
+        function selectModule(key) {
+            // Update Chips Style
+            const chips = document.querySelectorAll('#module-chips button');
+            chips.forEach(btn => {
+                btn.className = "chip-inactive whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all";
+            });
+            event.target.className = "chip-active whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all shadow-md transform scale-105";
+
+            // Update Content with Fade Animation
+            const data = modulesData[key];
+            const contentDiv = document.getElementById('module-content');
+            
+            contentDiv.classList.remove('fade-in');
+            void contentDiv.offsetWidth; // trigger reflow
+            contentDiv.classList.add('fade-in');
+
+            contentDiv.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-10 items-start">
+                    <div class="flex-1">
+                        <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4 text-dark leading-tight">${data.title}</h3>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">${data.desc}</p>
+                        <div class="bg-white p-6 rounded-2xl border border-sage/20 mb-6 shadow-sm">
+                            <h4 class="font-bold text-xs text-sage uppercase tracking-widest mb-4">Программа модуля:</h4>
+                            <ul class="grid sm:grid-cols-2 gap-3">
+                                ${data.points.map(p => `<li class="flex items-start gap-2 text-dark text-sm font-medium"><span class="text-bordeaux mt-0.5">●</span>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="md:w-80 bg-white p-6 rounded-2xl border-2 border-sage/10 self-stretch flex flex-col justify-between shadow-lg shadow-sage/5">
+                        <div>
+                            <h4 class="font-bold text-dark mb-3">Главная цель:</h4>
+                            <p class="text-sm text-gray-600 italic leading-relaxed border-l-2 border-sage pl-3">"${data.result}"</p>
+                        </div>
+                        <a href="#contacts" class="mt-8 w-full block text-center bg-sage text-white py-3 rounded-lg font-bold hover:bg-sageDark transition-colors">Записаться на модуль</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize default module
+        document.addEventListener('DOMContentLoaded', () => {
+            selectModule('puppy');
+            document.querySelector('#module-chips button').className = "chip-active whitespace-nowrap px-6 py-3 rounded-full border text-sm font-semibold transition-all shadow-md transform scale-105";
+        });
+
+        // Price Toggle Logic
+        function setPriceMode(mode) {
+            const btnGroup = document.getElementById('btn-group');
+            const btnPersonal = document.getElementById('btn-personal');
+            
+            const priceStart = document.querySelector('.price-start');
+            const priceOptimum = document.querySelector('.price-optimum');
+            const pricePro = document.querySelector('.price-pro');
+
+            if (mode === 'group') {
+                btnGroup.className = "px-8 py-3 rounded-full text-sm font-bold bg-sage text-white shadow-lg transition-all w-40";
+                btnPersonal.className = "px-8 py-3 rounded-full text-sm font-bold text-gray-500 hover:text-dark transition-all w-40";
+                
+                priceStart.innerText = "20 000 ₽";
+                priceOptimum.innerText = "36 000 ₽";
+                pricePro.innerText = "50 000 ₽";
+            } else {
+                btnGroup.className = "px-8 py-3 rounded-full text-sm font-bold text-gray-500 hover:text-dark transition-all w-40";
+                btnPersonal.className = "px-8 py-3 rounded-full text-sm font-bold bg-sage text-white shadow-lg transition-all w-40";
+
+                priceStart.innerText = "5 000 ₽ / урок";
+                priceOptimum.innerText = "38 000 ₽ / 10";
+                pricePro.innerText = "Индивидуально";
+            }
+        }
+
+        // Accordion Logic (FAQ)
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('span');
+            
+            // Close all others
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if(c !== content) {
+                    c.style.maxHeight = null;
+                    // Reset styling for others
+                    c.parentElement.classList.remove('border-sage', 'bg-sageLight/10');
+                    const otherIcon = c.previousElementSibling.querySelector('span');
+                    if(otherIcon) {
+                        otherIcon.innerText = "+";
+                        otherIcon.classList.remove('bg-sage', 'text-white', 'rotate-45');
+                        otherIcon.classList.add('bg-sageLight', 'text-sageDark');
+                    }
+                }
+            });
+
+            // Toggle current
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                button.parentElement.classList.remove('border-sage', 'bg-sageLight/10');
+                icon.innerText = "+";
+                icon.classList.remove('bg-sage', 'text-white', 'rotate-45');
+                icon.classList.add('bg-sageLight', 'text-sageDark');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                button.parentElement.classList.add('border-sage', 'bg-sageLight/10');
+                icon.innerText = "×"; // Cross icon
+                icon.classList.remove('bg-sageLight', 'text-sageDark');
+                icon.classList.add('bg-sage', 'text-white'); // Active style
+            }
+        }
+    </script>
+</body>
+</html>
